@@ -6,13 +6,11 @@ ZMDC generates a coherent, synthetic organization and its operational data: API 
 
 ZMDC is synthetic. It aims for plausible statistical mechanisms, not a claim that it represents every category of data generated in 2026, nor a calibrated model of a particular company. No personal data, real messages or copied external prose is used.
 
-## Benchmark Independence
-
-ZMDC was not designed using feedback from a particular compression algorithm. Parameters must not depend on compression results. No compression engine is executed during development or generation, and this project contains no compression or random-access benchmark. Freeze the specification and generator before starting any such comparison. Published versions must be preserved; material distribution/schema changes require a new version.
-
 ## Reference corpus and distribution
 
-The reference corpus contains 13 primary files (1,000,037,807 bytes), plus README and manifest. Its complete [file manifest](manifests/ZMDC-1G-v1.json) is included here.
+The frozen **ZMDC-1G v1.0** release was published on **14 September 2026**. It contains 13 primary files spanning nine workload families, totaling 1,000,037,807 bytes, plus the README and manifest.
+
+[Download v1.0](https://github.com/Zetako-Compression-Lab/zetako-modern-data-corpus/releases/tag/v1.0.0) · [Verify and extract](DISTRIBUTION.md) · [File manifest](manifests/ZMDC-1G-v1.json)
 
 ZMDC-1G v1.0 is published as a pre-generated release asset so a benchmark can start with download → checksum verification → extraction, without first regenerating 1 GB locally. The release contains:
 
@@ -26,7 +24,13 @@ The corpus was frozen before external compression comparisons. Those later exper
 
 Reproduction: the reference was generated with CPython 3.12.10, seed 20260914, before a Git repository existed. Generation from this checkout records a non-null `git_commit` in its manifest, so the manifest's own bytes may differ; compare per-file hashes, `global_sha256`, implementation/specification fingerprints and configuration. The original reference manifest remains unchanged.
 
+## Benchmark Independence
+
+ZMDC was not designed using feedback from a particular compression algorithm. Parameters must not depend on compression results. No compression engine is executed during development or generation, and this project contains no compression or random-access benchmark. Freeze the specification and generator before starting any such comparison. Published versions must be preserved; material distribution/schema changes require a new version.
+
 ## Quick start
+
+Use the tagged corpus for published comparisons on ZMDC-1G v1.0. Use the generator below to create smaller samples or reproduce the reference corpus.
 
 Python 3.11 or later, standard library only at runtime. The current reference runtime is CPython 3.12.10. From the standalone project directory:
 

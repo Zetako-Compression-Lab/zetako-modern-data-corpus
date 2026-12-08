@@ -12,7 +12,8 @@ permissions:
 jobs:
   reference-runtime:
     name: Reference runtime (CPython 3.12.10)
-    runs-on: ubuntu-latest
+    # setup-python publishes this exact interpreter for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
